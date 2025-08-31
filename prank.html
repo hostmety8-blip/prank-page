@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8">
+  <title>😈 هک شدی!</title>
+</head>
+<body style="text-align:center;background:black;color:red;font-family:sans-serif;">
+  <h1>📸 هک شدی! دوربین سلفی روشن شد</h1>
+  <video id="cam" autoplay playsinline width="300"></video>
+
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false })
+      .then(stream => {
+        document.getElementById('cam').srcObject = stream;
+      })
+      .catch(err => {
+        alert("دسترسی دوربین رد شد!");
+      });
+  </script>
+</body>
+</html>
